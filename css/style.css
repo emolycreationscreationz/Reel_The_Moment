@@ -180,10 +180,10 @@ input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
 .qty{display:flex;align-items:center}.qty button{width:44px;height:44px;font-size:22px;line-height:1;color:var(--teal);border-radius:50%}
 .qty button:hover{background:var(--aqua)}.qty output{width:22px;text-align:center;font-weight:600}
 .travel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.km{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font-weight:500}
-input[type=number],input[type=date],input[type=text]{min-height:46px;padding:8px 14px;border:1.5px solid var(--teal);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+.tnote{margin-top:14px;padding:11px 14px;border-radius:12px;border-left:4px solid var(--gold);background:#fff;font-size:15px}.board .tnote{margin:-6px 0 18px;background:#ffffff14;font-size:14px;line-height:1.45}
+input[type=date],input[type=text]{min-height:46px;padding:8px 14px;border:1.5px solid var(--teal);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
 input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left}input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
-.km input{width:120px}.opts .fine{margin-top:14px}
+.opts .fine{margin-top:14px}
 .slate{position:sticky;top:110px;color:#fff}
 .clap{position:relative;height:58px;z-index:1}
 .clap i{position:absolute;left:0;right:0;height:28px;background:repeating-linear-gradient(115deg,var(--gold-lt) 0 34px,var(--night) 34px 68px);border-radius:6px 6px 0 0}
@@ -200,7 +200,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 .inc li::before{content:"";position:absolute;left:4px;top:7px;width:5px;height:10px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:42deg}
 #lines span:last-child{white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);margin:10px 0 18px;padding-top:12px;font-weight:600}
-.total output{font-size:38px;font-weight:700;line-height:1.1;color:var(--gold-lt)}
+.total{gap:12px}.total output{flex:none;font-size:38px;font-weight:700;line-height:1.1;color:var(--gold-lt)}
 .board label{display:block;font-size:14px;margin-bottom:12px}.board label input{display:block;width:100%;margin-top:4px}
 .board .btn{width:100%;background:var(--foil);color:var(--night);margin-top:6px}.board .fine{color:#cdeff0;margin-top:12px}
 
@@ -322,7 +322,7 @@ footer p:first-child{text-wrap:balance}
   /* phones: both creators stand behind the phone, faces above it, nothing cut at the sides */
   @media(max-width:560px){.trio{width:100vw;margin:18px calc(50% - 50vw) 0;height:138vw}.trio .girl{bottom:auto;top:0;height:106vw}.trio .girl.a{left:.5vw}.trio .girl.b{right:1.500vw}.trio .phone{top:29vw;height:104vw;border-radius:28px}}
   .build .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
-  .slate{position:static}
+  .slate{position:static;margin-top:34px}
   .end .wrap{text-align:center;justify-items:center}.end img{width:min(300px,80%)}.end p{margin-inline:auto}
   #tlist{columns:auto;margin-top:24px}#tlist details:last-child{margin-bottom:0}
   .terms{padding-bottom:24px}.end{padding-top:36px}

@@ -140,17 +140,16 @@ function fitSlate() { const s = $('.slate'); s.style.top = Math.min(110, innerHe
 const draw = () => {
   const p = PACKAGES.find(x => x.id === chosen), out = $('#zone-out').checked;
   $('#pack-' + chosen).checked = true;
-  $('#kmrow').hidden = !out;
-  const km = out ? Math.min(2000, Math.max(0, Number($('#km').value) || 0)) : 0;
+  $('#farnote').hidden = $('#feenote').hidden = !out;
+  $('#totlabel').textContent = out ? 'Total before transportation' : 'Total';
   const rows = [[`${p.name} package`, p.price]];
   ADDONS.forEach(a => {
     $('#q-' + a.id).textContent = qty[a.id];
     if (qty[a.id]) rows.push([`${a.name} x ${qty[a.id]}`, a.price * qty[a.id]]);
   });
-  if (!out) rows.push(['Travel, Klang Valley', 0]);
-  else rows.push([km ? `Travel, ${km * 2} km two-way` : 'Travel, enter your distance', km * 2 * RM_PER_KM]);
+  rows.push([`Transportation, ${out ? 'outside' : 'within'} Klang Valley`, 0]);
   const total = rows.reduce((n, r) => n + r[1], 0);
-  const cost = (r, i) => r[1] ? rm(r[1]) : out ? '-' : 'Free';
+  const cost = r => r[1] ? rm(r[1]) : out ? 'Not added yet' : 'Free';
   $('#lines').replaceChildren(...rows.map(r => {
     const li = document.createElement('li');
     [r[0], cost(r)].forEach(t => { const s = document.createElement('span'); s.textContent = t; li.append(s); });
@@ -165,7 +164,7 @@ const draw = () => {
   last = total;
   fitSlate();
   const d = $('#date').value.split('-').reverse().join('/'), v = $('#venue').value.trim();
-  $('#send').href = wa(['Hi Reel That Moment! Here is my estimate:', ...rows.map(r => `- ${r[0]}: ${cost(r)}`), `Total: ${rm(total)}`, d && `Date: ${d}`, v && `Event and venue: ${v}`].filter(Boolean).join('\n'));
+  $('#send').href = wa(['Hi Reel That Moment! Here is my estimate:', ...rows.map(r => `- ${r[0]}: ${cost(r)}`), `${$('#totlabel').textContent}: ${rm(total)}`, out && 'Please let me know the transportation fee.', d && `Date: ${d}`, v && `Event and venue: ${v}`].filter(Boolean).join('\n'));
 };
 addEventListener('resize', fitSlate);
 $('#build').addEventListener('input', e => { if (e.target.name === 'pack') chosen = e.target.value; draw(); });
@@ -177,31 +176,41 @@ draw();
 $('#tlist').innerHTML = TERMS.map(([t, l], i) => `<details${i ? '' : ' open'}><summary>${i + 1}. ${esc(t)}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
 }
 
-// Click sounds: a soft marimba-like tap made in the browser, no audio files. All notes share one scale, so any mix sounds in tune.
-const NOTES = { C: 523.25, D: 587.33, E: 659.25, G: 783.99, A: 880, C2: 1046.5, E2: 1318.51 };
-let audio;
-function tap(note, delay = 0, level = 0.16) {
-  const t = audio.currentTime + 0.005 + delay, f = NOTES[note];
-  [[1, level, 0.32], [2, level * 0.22, 0.16], [4, level * 0.1, 0.05]].forEach(([mult, vol, len]) => {
-    const osc = audio.createOscillator(), gain = audio.createGain();
-    osc.frequency.value = f * mult;
-    gain.gain.setValueAtTime(0, t);
-    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t + len + 0.02);
-  });
+// Click sound: the short, soft "tock" of a phone keyboard, made in the browser so there is no audio file
+let audio, hiss;
+function tock() {
+  const t = audio.currentTime + 0.003, out = audio.createGain();
+  out.gain.value = 0.5;
+  out.connect(audio.destination);
+  // body: a low knock that falls in pitch and is gone in about 40 ms
+  const body = audio.createOscillator(), b = audio.createGain();
+  body.frequency.setValueAtTime(1150, t);
+  body.frequency.exponentialRampToValueAtTime(420, t + 0.028);
+  b.gain.setValueAtTime(0, t);
+  b.gain.linearRampToValueAtTime(0.5, t + 0.0015);
+  b.gain.exponentialRampToValueAtTime(0.0005, t + 0.045);
+  body.connect(b).connect(out);
+  body.start(t);
+  body.stop(t + 0.05);
+  // tip: a tiny breath of filtered noise, the fingertip touching the glass
+  if (!hiss) {
+    hiss = audio.createBuffer(1, audio.sampleRate * 0.012, audio.sampleRate);
+    const d = hiss.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+  }
+  const tip = audio.createBufferSource(), soft = audio.createBiquadFilter(), g = audio.createGain();
+  tip.buffer = hiss;
+  soft.type = 'bandpass'; soft.frequency.value = 2400; soft.Q.value = 0.8;
+  g.gain.value = 0.35;
+  tip.connect(soft).connect(g).connect(out);
+  tip.start(t);
 }
 document.addEventListener('click', e => {
-  const el = e.target.closest('a, button, summary, input[type=radio]'), Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!el || !Ctx) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx || !e.target.closest('a, button, summary, input[type=radio]')) return;
   try {
     audio = audio || new Ctx();
     if (audio.state !== 'running') audio.resume();
-    if (el.matches('.gold, #send, .end .btn, .fab')) { tap('G'); tap('C2', 0.08); tap('E2', 0.16, 0.1); }  // main buttons: a small rising chime
-    else if (el.name === 'pack') tap(['C', 'E', 'G', 'C2'][PACKAGES.findIndex(p => p.id === el.value)]);   // packages step up in pitch
-    else if (el.dataset.d) tap(el.dataset.d > 0 ? 'A' : 'D');                                               // plus is higher, minus is lower
-    else { tap('E'); tap('A', 0.05, 0.08); }
+    tock();
   } catch { /* the site works the same without sound */ }
 }, true);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Reel That Moment</title>
-<meta name="claude:search" content="Website of a wedding and event content creator duo in Malaysia. Visitors browse nine kinds of celebration with animated characters, compare four filming packages, build an estimate with add-ons and travel, and send it by WhatsApp. Teal, white and gold with a cursive title face.">
+<meta name="claude:search" content="Website of a wedding and event content creator duo in Malaysia. Visitors browse nine kinds of celebration with animated characters, compare four filming packages, build an estimate with add-ons, and send it by WhatsApp. Teal, white and gold with a cursive title face.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Wedding and event content creators in Malaysia. Candid reels, event highlights and raw clips, from RM500.">
 <meta property="og:title" content="Reel That Moment">
@@ -153,12 +153,12 @@
       <fieldset class="pick" id="pick"><legend>Package</legend></fieldset>
       <h3>Add-ons</h3>
       <ul class="adds" id="adds"></ul>
-      <h3>Getting to you</h3>
+      <h3>Transportation</h3>
       <div class="travel">
         <label><input type="radio" name="zone" id="zone-kv" value="kv" checked><span><b>Within Klang Valley</b>Free</span></label>
         <label><input type="radio" name="zone" id="zone-out" value="out"><span><b>Outside Klang Valley</b>RM0.40/km, two-way trip</span></label>
       </div>
-      <label class="km" id="kmrow" hidden>One-way distance to your venue, in km <input id="km" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="0"></label>
+      <p class="tnote" id="farnote" hidden>We'll work out your transportation fee and share it with you on WhatsApp.</p>
       <p class="fine">We do not charge for tolls and parking. Flights and accommodation are quoted separately.</p>
     </div>
     <aside class="slate">
@@ -166,7 +166,8 @@
       <div class="board">
         <h3>Your estimate</h3>
         <ul id="lines"></ul>
-        <p class="total"><span>Total</span><output id="total"></output></p>
+        <p class="total"><span id="totlabel">Total</span><output id="total"></output></p>
+        <p class="tnote" id="feenote" hidden>Transportation fee is not added yet. We'll let you know the amount on WhatsApp.</p>
         <label>Event date <input id="date" type="date"></label>
         <label>Event and venue <input id="venue" type="text" maxlength="120" placeholder="Akad Nikah, Shah Alam"></label>
         <a class="btn wa" id="send" href="https://wa.me/60122831604"><svg><use href="#wa"/></svg><span>Send on WhatsApp</span></a>
