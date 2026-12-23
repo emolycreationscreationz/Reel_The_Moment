@@ -27,11 +27,11 @@ function hang() {
   const w = garland.clientWidth;
   if (w === hungAt) return;
   hungAt = w;
-  const d = garland.querySelector('.spool').offsetWidth, x = d * .26, y = d * .2, dip = w > 820 ? 105 : 80;
+  const d = garland.querySelector('.spool').offsetWidth, x = d * .26, y = d * .2, film = parseFloat(getComputedStyle(garland.querySelector('path')).strokeWidth), dip = w > 820 ? 96 : 76;
   const curve = `M${x} ${y}Q${w / 2} ${dip * 2 - y - 14} ${w - x} ${y}`, line = garland.querySelector('path');
   line.setAttribute('d', curve);
-  const len = line.getTotalLength(), n = Math.round(len / 56), secs = len / 22;
-  garland.querySelector('.cells').innerHTML = Array.from({ length: n }, (_, i) => `<i style="width:${(len / n).toFixed(2)}px;offset-path:path('${curve}');animation-duration:${secs}s;animation-delay:${-secs * i / n}s"><b><img src="assets/img/pol-${CLIPS[i % CLIPS.length]}.webp" alt=""></b></i>`).join('');
+  const len = line.getTotalLength(), n = Math.round(len / ((film - 18) * 1.2 + 4)), secs = len / 22;
+  garland.querySelector('.cells').innerHTML = Array.from({ length: n }, (_, i) => `<i style="width:${(len / n).toFixed(2)}px;offset-path:path('${curve}');animation-duration:${secs}s;animation-delay:${-secs * i / n}s"><b><img src="assets/img/clip-${CLIPS[i % CLIPS.length]}.webp" alt=""></b></i>`).join('');
 }
 hang();
 addEventListener('resize', hang);
@@ -195,3 +195,32 @@ markStep();
 // Terms
 $('#tlist').innerHTML = TERMS.map(([t, l], i) => `<details${i ? '' : ' open'}><summary>${i + 1}. ${esc(t)}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
 }
+
+// Click sounds: a soft marimba-like tap made in the browser, no audio files. All notes share one scale, so any mix sounds in tune.
+const NOTES = { C: 523.25, D: 587.33, E: 659.25, G: 783.99, A: 880, C2: 1046.5, E2: 1318.51 };
+let audio;
+function tap(note, delay = 0, level = 0.16) {
+  const t = audio.currentTime + 0.005 + delay, f = NOTES[note];
+  [[1, level, 0.32], [2, level * 0.22, 0.16], [4, level * 0.1, 0.05]].forEach(([mult, vol, len]) => {
+    const osc = audio.createOscillator(), gain = audio.createGain();
+    osc.frequency.value = f * mult;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    osc.connect(gain).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + len + 0.02);
+  });
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('a, button, summary, input[type=radio]'), Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!el || !Ctx) return;
+  try {
+    audio = audio || new Ctx();
+    if (audio.state !== 'running') audio.resume();
+    if (el.matches('.gold, #send, .end .btn, .fab')) { tap('G'); tap('C2', 0.08); tap('E2', 0.16, 0.1); }  // main buttons: a small rising chime
+    else if (el.name === 'pack') tap(['C', 'E', 'G', 'C2'][PACKAGES.findIndex(p => p.id === el.value)]);   // packages step up in pitch
+    else if (el.dataset.d) tap(el.dataset.d > 0 ? 'A' : 'D');                                               // plus is higher, minus is lower
+    else { tap('E'); tap('A', 0.05, 0.08); }
+  } catch { /* the site works the same without sound */ }
+}, true);
