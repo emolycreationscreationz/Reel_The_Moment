@@ -54,7 +54,8 @@ if (!calm) phone.classList.add('anim');
 let step = 0;
 const show = n => {
   step = (n + stories.length) % stories.length;
-  stories.forEach((s, i) => { s.classList.toggle('on', i === step); s.querySelector('.ip').classList.remove('play'); });
+  stories.forEach((s, i) => s.classList.toggle('on', i === step));
+  stories[step].querySelector('.ip').classList.remove('play'); // the outgoing step keeps its content while it fades
   [...bars.children].forEach(b => b.className = '');
   void phone.offsetWidth; // lets the same step replay from the start
   [...bars.children].forEach((b, i) => b.className = i < step ? 'done' : i === step ? 'now' : '');

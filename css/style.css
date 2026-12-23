@@ -319,7 +319,8 @@ footer p:first-child{text-wrap:balance}
   .slide{padding-top:22px}
   .pols{left:auto;right:-8px;bottom:-20px;width:auto}.pols img{width:clamp(96px,28vw,140px)}.pols .cam{display:none}
   .girl.a{left:-9%}.girl.b{right:-8%}.girl{height:57%}
-  @media(max-width:560px){.trio .girl{height:54%}.trio .girl.a{left:-20%}.trio .girl.b{right:-15%}.trio .phone{height:90%}}.phone{top:2%;height:94%;border-radius:32px;border-width:6px}
+  /* phones: both creators stand behind the phone, faces above it, nothing cut at the sides */
+  @media(max-width:560px){.trio{width:100vw;margin:18px calc(50% - 50vw) 0;height:138vw}.trio .girl{bottom:auto;top:0;height:106vw}.trio .girl.a{left:.5vw}.trio .girl.b{right:1.500vw}.trio .phone{top:29vw;height:104vw;border-radius:28px}}
   .build .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
   .slate{position:static}
   .end .wrap{text-align:center;justify-items:center}.end img{width:min(300px,80%)}.end p{margin-inline:auto}
