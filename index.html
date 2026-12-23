@@ -113,13 +113,52 @@
 <section class="steps" id="booking">
   <div class="wrap">
     <h2>How it works</h2>
-    <ol>
-      <li><h3>Say hello</h3><p>Message us your date, venue and package on WhatsApp.</p></li>
-      <li><h3>Lock the date</h3><p>A 50% deposit confirms your booking. First confirmed, first served.</p></li>
-      <li><h3>Settle up</h3><p>Pay the remaining 50% at least 7 days before the event.</p></li>
-      <li><h3>Enjoy your day</h3><p>We handle angles, transitions, music, storytelling and editing.</p></li>
-      <li><h3>Get your reels</h3><p>Same day or within 2 days by package, on Google Drive.</p></li>
+    <ol id="steps" tabindex="0" aria-label="Five steps, from first message to finished reels">
+      <li>
+        <div class="ip chat" role="img" aria-label="A WhatsApp chat asking about a date"><div class="st"><b>9:41</b><i></i><span></span></div>
+          <div class="chead"><img src="assets/img/icon.png" alt="" width="30" height="30"><p><b>Reel That Moment</b>online</p></div>
+          <div class="msgs"><p class="me">Hi! I'd like to book you for my wedding</p><p class="me">6 March, Shah Alam<br>Silver package</p><p class="dots"><i></i><i></i><i></i></p><p class="you">Congratulations! Yes, we're free on that date</p></div>
+          <div class="type"><span>Message</span><svg><use href="#wa"/></svg></div>
+        </div>
+        <div class="tx"><span>1</span><h3>Say hello</h3><p>Message us your date, venue and package on WhatsApp.</p></div>
+      </li>
+      <li>
+        <div class="ip cal" role="img" aria-label="A calendar with the event date marked and a deposit paid"><div class="st"><b>9:41</b><i></i><span></span></div>
+          <h4>March</h4>
+          <div class="wk"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div><div class="days"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i class="evday">6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i>31</i></div>
+          <div class="slip"><p><span>Silver package</span><span>RM900</span></p><p><b>50% deposit</b><b>RM450</b></p></div>
+          <div class="ok">Date confirmed</div>
+        </div>
+        <div class="tx"><span>2</span><h3>Lock the date</h3><p>A 50% deposit confirms your booking. First confirmed, first served.</p></div>
+      </li>
+      <li>
+        <div class="ip pay" role="img" aria-label="A payment screen with the balance paid in full"><div class="st"><b>9:41</b><i></i><span></span></div>
+          <h4>Balance</h4>
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="half" cx="60" cy="60" r="50" pathLength="100"/><circle class="full" cx="60" cy="60" r="50" pathLength="100"/></svg><p><b>RM450</b>remaining 50%</p></div>
+          <div class="slip"><p><span>Deposit</span><span>Paid</span></p><p><span>Event</span><span>6 March</span></p><p><b>Pay by</b><b>27 February</b></p></div>
+          <div class="ok">Fully paid</div>
+        </div>
+        <div class="tx"><span>3</span><h3>Settle up</h3><p>Pay the remaining 50% at least 7 days before the event.</p></div>
+      </li>
+      <li>
+        <div class="ip cam2" role="img" aria-label="A phone camera filming the couple"><div class="st"><b>9:41</b><i></i><span></span></div>
+          <img class="scene" src="assets/img/indian-18.webp" alt="" loading="lazy">
+          <p class="rec"><i></i>REC</p><div class="focus"></div>
+          <div class="modes"><span>Photo</span><b>Video</b><span>Slo-mo</span></div><div class="shut"><i></i></div>
+        </div>
+        <div class="tx"><span>4</span><h3>Enjoy your day</h3><p>We handle angles, transitions, music, storytelling and editing.</p></div>
+      </li>
+      <li>
+        <div class="ip drive" role="img" aria-label="A Google Drive folder filled with finished reels"><div class="st"><b>9:41</b><i></i><span></span></div>
+          <h4>My wedding reels</h4>
+          <div class="grid"><span class="th z"><img src="assets/img/pol-haldi.webp" alt="" loading="lazy"></span><span class="th "><img src="assets/img/indian-18.webp" alt="" loading="lazy"></span><span class="th z"><img src="assets/img/pol-mehendi.webp" alt="" loading="lazy"></span><span class="th d"><img src="assets/img/indian-32.webp" alt="" loading="lazy"></span><span class="th c"><img src="assets/img/indian-18.webp" alt="" loading="lazy"></span><span class="th z c"><img src="assets/img/pol-haldi.webp" alt="" loading="lazy"></span></div>
+          <div class="slip"><p><b>All raw clips</b><span>Folder</span></p></div><div class="load"><i></i></div>
+          <div class="ok">Ready to download</div>
+        </div>
+        <div class="tx"><span>5</span><h3>Get your reels</h3><p>Same day or within 2 days by package, on Google Drive.</p></div>
+      </li>
     </ol>
+    <div class="dotsnav" id="stepnav"></div>
   </div>
 </section>
 

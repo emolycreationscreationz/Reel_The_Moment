@@ -145,6 +145,29 @@ $('#adds').onclick = e => { const b = e.target.closest('button'); if (!b) return
 $('#cards').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; chosen = b.dataset.pick; draw(); $('#build').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
 draw();
 
+// How it works: each phone plays its step when it comes into view
+const steps = $('#steps'), nav5 = $('#stepnav'), phones = [...steps.children];
+if (!calm) {
+  steps.classList.add('anim');
+  const act = new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio >= 0.35) e.target.classList.add('play');
+    else if (!e.isIntersecting) e.target.classList.remove('play');
+  }), { threshold: [0, 0.35] });
+  phones.forEach(p => act.observe(p.firstElementChild));
+}
+nav5.innerHTML = phones.map((p, i) => `<button aria-label="Step ${i + 1}: ${p.querySelector('h3').textContent}"></button>`).join('');
+const nearest = () => {
+  const mid = steps.scrollLeft + steps.clientWidth / 2;
+  return phones.reduce((b, p, i) => Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid) < Math.abs(phones[b].offsetLeft + phones[b].offsetWidth / 2 - mid) ? i : b, 0);
+};
+const toStep = i => steps.scrollTo({ left: phones[i].offsetLeft - (steps.clientWidth - phones[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
+const markStep = () => { const n = nearest(); [...nav5.children].forEach((b, i) => b.setAttribute('aria-current', i === n)); nav5.hidden = steps.scrollWidth <= steps.clientWidth + 2; };
+steps.addEventListener('scroll', markStep, { passive: true });
+addEventListener('resize', markStep);
+nav5.onclick = e => { const i = [...nav5.children].indexOf(e.target.closest('button')); if (i >= 0) toStep(i); };
+steps.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); toStep(Math.min(4, Math.max(0, nearest() + d))); } };
+markStep();
+
 // Terms
 $('#tlist').innerHTML = TERMS.map(([t, l], i) => `<details${i ? '' : ' open'}><summary>${i + 1}. ${esc(t)}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
 }
