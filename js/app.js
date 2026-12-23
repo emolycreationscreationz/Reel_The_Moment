@@ -47,38 +47,41 @@ document.fonts.ready.then(pace);
 $('.flecks').innerHTML = Array.from({ length: 16 }, (_, i) =>
   `<i style="--l:${(i * 37 + 5) % 100}%;--t:${9 + i % 5 * 2}s;--d:-${i * 1.7}s"></i>`).join('');
 
-// Hero phone: plays one celebration after another
-const phone = $('#phone'), shots = ['malay', 'indian', 'chinese', 'baby', 'family'].map(id => SCENES.find(s => s.id === id));
-const line = { malay: 'Majlis Bersanding', indian: 'Wedding Ceremony', chinese: 'Tea Ceremony', baby: 'Naming Ceremony', family: 'Family Reunion' };
-// Framing per reel: [width %, where the faces' middle falls across the picture %, bottom %], so faces sit mid-screen
-const frame = { malay: [124, 40.5, -10], indian: [107, 48, 8], chinese: [110, 54, 12], baby: [115, 44, 10], family: [106, 50, 14] };
-phone.querySelector('.screen').innerHTML = shots.map(s => {
-  const [w, mid, b] = frame[s.id], [img, , , , , pw, ph] = s.layers[0];
-  return `<span class="shot live" style="${bg(s)}"><img class="ly sway" src="assets/img/${img}.webp" width="${pw}" height="${ph}" style="width:${w}%;left:${50 - w * mid / 100}%;bottom:${b}%" alt=""></span>`;
-}).join('');
-phone.querySelector('.bars').innerHTML = shots.map(() => '<i></i>').join('');
-let shot = -1, timer;
-const play = () => {
-  shot = (shot + 1) % shots.length;
-  phone.querySelectorAll('.shot').forEach((e, i) => e.classList.toggle('on', i === shot));
-  phone.querySelectorAll('.bars i').forEach((e, i) => e.className = i < shot ? 'done' : i === shot ? 'now' : '');
-  phone.querySelector('b').textContent = line[shots[shot].id];
-  phone.querySelector('small').textContent = shots[shot].title;
-  clearTimeout(timer);
-  if (!calm) timer = setTimeout(play, 4000);
+// Hero phone: the five steps play like Instagram stories. Tap right or left, swipe, or hold to pause.
+const phone = $('#phone'), tales = $('#tales'), stories = [...tales.children], bars = phone.querySelector('.bars');
+bars.innerHTML = stories.map(() => '<i></i>').join('');
+if (!calm) phone.classList.add('anim');
+let step = 0;
+const show = n => {
+  step = (n + stories.length) % stories.length;
+  stories.forEach((s, i) => { s.classList.toggle('on', i === step); s.querySelector('.ip').classList.remove('play'); });
+  [...bars.children].forEach(b => b.className = '');
+  void phone.offsetWidth; // lets the same step replay from the start
+  [...bars.children].forEach((b, i) => b.className = i < step ? 'done' : i === step ? 'now' : '');
+  stories[step].querySelector('.ip').classList.add('play');
 };
-play();
-phone.onclick = () => {
-  play();
-  if (calm) return;
-  for (let i = 0; i < 6; i++) {
-    const h = document.createElement('span');
-    h.className = 'pop'; h.innerHTML = ICON('heart');
-    h.style.cssText = `--x:${Math.random() * -90 + 15}px;--r:${Math.random() * 60 - 30}deg;animation-delay:${i * 90}ms`;
-    h.onanimationend = () => h.remove();
-    phone.append(h);
-  }
+bars.addEventListener('animationend', () => show(step + 1)); // the bar filling up is the timer
+const fitPhone = () => { const s = phone.clientWidth / 250; tales.style.height = phone.clientHeight / s + 'px'; tales.style.transform = `scale(${s})`; };
+fitPhone();
+addEventListener('resize', fitPhone);
+let downX = 0, downAt = 0, handled = false;
+phone.addEventListener('pointerdown', e => { downX = e.clientX; downAt = Date.now(); handled = false; phone.classList.add('held'); });
+phone.addEventListener('pointerup', e => {
+  const dx = e.clientX - downX;
+  if (Math.abs(dx) > 35) { handled = true; show(step + (dx < 0 ? 1 : -1)); }
+  else if (Date.now() - downAt > 350) handled = true; // it was a hold, so just carry on
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(t => phone.addEventListener(t, () => phone.classList.remove('held')));
+phone.oncontextmenu = e => e.preventDefault();
+phone.onclick = e => {
+  const b = e.target.closest('button');
+  if (b && !(handled && e.detail)) show(step + (b.id === 'stepback' ? -1 : 1));
+  handled = false;
 };
+phone.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(step + d); } };
+$$('a[href="#how"]').forEach(a => a.addEventListener('click', () => { show(0); phone.classList.remove('hey'); void phone.offsetWidth; phone.classList.add('hey'); }));
+phone.addEventListener('animationend', e => { if (e.animationName === 'hey') phone.classList.remove('hey'); });
+show(0);
 
 // Celebrations
 const reel = $('#reel'), tabs = $('#tabs');
@@ -168,29 +171,6 @@ $('#build').addEventListener('input', e => { if (e.target.name === 'pack') chose
 $('#adds').onclick = e => { const b = e.target.closest('button'); if (!b) return; qty[b.dataset.a] = Math.min(20, Math.max(0, qty[b.dataset.a] + +b.dataset.d)); draw(); };
 $('#cards').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; chosen = b.dataset.pick; draw(); $('#build').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
 draw();
-
-// How it works: each phone plays its step when it comes into view
-const steps = $('#steps'), nav5 = $('#stepnav'), phones = [...steps.children];
-if (!calm) {
-  steps.classList.add('anim');
-  const act = new IntersectionObserver(es => es.forEach(e => {
-    if (e.intersectionRatio >= 0.35) e.target.classList.add('play');
-    else if (!e.isIntersecting) e.target.classList.remove('play');
-  }), { threshold: [0, 0.35] });
-  phones.forEach(p => act.observe(p.firstElementChild));
-}
-nav5.innerHTML = phones.map((p, i) => `<button aria-label="Step ${i + 1}: ${p.querySelector('h3').textContent}"></button>`).join('');
-const nearest = () => {
-  const mid = steps.scrollLeft + steps.clientWidth / 2;
-  return phones.reduce((b, p, i) => Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid) < Math.abs(phones[b].offsetLeft + phones[b].offsetWidth / 2 - mid) ? i : b, 0);
-};
-const toStep = i => steps.scrollTo({ left: phones[i].offsetLeft - (steps.clientWidth - phones[i].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' });
-const markStep = () => { const n = nearest(); [...nav5.children].forEach((b, i) => b.setAttribute('aria-current', i === n)); nav5.hidden = steps.scrollWidth <= steps.clientWidth + 2; };
-steps.addEventListener('scroll', markStep, { passive: true });
-addEventListener('resize', markStep);
-nav5.onclick = e => { const i = [...nav5.children].indexOf(e.target.closest('button')); if (i >= 0) toStep(i); };
-steps.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); toStep(Math.min(4, Math.max(0, nearest() + d))); } };
-markStep();
 
 // Terms
 $('#tlist').innerHTML = TERMS.map(([t, l], i) => `<details${i ? '' : ' open'}><summary>${i + 1}. ${esc(t)}</summary><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>`).join('');
