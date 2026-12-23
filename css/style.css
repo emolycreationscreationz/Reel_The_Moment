@@ -255,7 +255,8 @@ footer a{margin-right:22px;display:inline-block;padding:6px 0}
   .build .wrap,.end .wrap{grid-template-columns:minmax(0,1fr)}
   .slate{position:static}
   .end .wrap{text-align:center;justify-items:center}.end img{width:min(300px,80%)}.end p{margin-inline:auto}
-  #tlist{columns:1}
+  #tlist{columns:auto;margin-top:24px}#tlist details:last-child{margin-bottom:0}
+  .terms{padding-bottom:24px}.end{padding-top:36px}
 }
 @media(max-width:560px){
   header .wa{padding:10px;min-height:46px;width:46px}header .wa span{display:none}
