@@ -19,4 +19,4 @@ Run locally:
 python3 -m http.server 8000
 ```
 
-Fonts: Molle and Poppins, both under the SIL Open Font License, hosted in `assets/fonts`.
+Fonts: Courgette and Poppins, both under the SIL Open Font License, hosted in `assets/fonts`.
