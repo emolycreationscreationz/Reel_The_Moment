@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel That Moment</title>
+<meta name="claude:search" content="Website of a wedding and event content creator duo in Malaysia. Visitors browse nine kinds of celebration with animated characters, compare four filming packages, build an estimate with add-ons and travel, and send it by WhatsApp. Teal, white and gold with a cursive title face.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wedding and event content creators in Malaysia. Candid reels, event highlights and raw clips, from RM500.">
+<meta property="og:title" content="Reel That Moment">
+<meta property="og:description" content="Wedding and event content creators in Malaysia. Packages from RM500.">
+<meta property="og:image" content="assets/img/share.jpg">
+<meta name="theme-color" content="#04414a">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preload" href="assets/fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.5L3 29l6.700-1.700A13 13 0 1 0 16 3Zm0 2.400a10.600 10.600 0 1 1-5.400 19.700l-.4-.2-3.900 1 1-3.800-.2-.4A10.600 10.600 0 0 1 16 5.400Zm-4.500 5.200c-.2 0-.6.1-.9.4-.3.400-1.200 1.200-1.200 2.800s1.200 3.200 1.400 3.500c.2.200 2.300 3.700 5.700 5 2.800 1.100 3.400.9 4 .8.600-.1 2-.8 2.200-1.600.3-.8.3-1.500.2-1.600-.1-.2-.3-.3-.6-.4l-2.300-1.100c-.3-.1-.6-.2-.8.200l-1 1.300c-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.700-1.700-1-.9-1.700-2-1.900-2.300-.2-.4 0-.5.200-.7l.5-.6.3-.5c.1-.2.100-.4 0-.6l-1-2.500c-.3-.6-.6-.5-.8-.5h-.6Z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 15.500 2 12 2 8.200A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 10 2.200C22 12 19 15.500 12 21Z"/></symbol>
+</svg>
+
+<header id="top">
+  <a class="brand" href="#top"><img src="assets/img/logo.webp" width="900" height="811" alt="Reel That Moment"></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+  <nav id="nav">
+    <a href="#celebrations">Celebrations</a>
+    <a href="#packages">Packages</a>
+    <a href="#build">Build yours</a>
+    <a href="#booking">Booking</a>
+    <a href="#terms">Terms</a>
+  </nav>
+  <a class="btn wa" data-wa="Hi Reel That Moment! I'd like to ask about your content packages." href="https://wa.me/60122831604"><svg><use href="#wa"/></svg><span>WhatsApp us</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <img class="curtain l" src="assets/img/curtain-l.webp" width="457" height="337" alt="">
+  <img class="curtain r" src="assets/img/curtain-r.webp" width="367" height="393" alt="">
+  <div class="flecks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="say">
+      <h1>Live the moment. We'll reel it.</h1>
+      <p>Wedding and event content creators in Malaysia. We film the candid bits, the big entrances and the happy tears, then hand you finished reels and every raw clip.</p>
+      <p class="acts">
+        <a class="btn gold" href="#packages">See packages from RM500</a>
+        <a class="btn line" href="#celebrations">What we film</a>
+      </p>
+    </div>
+    <div class="trio">
+      <img class="girl a" src="assets/img/creator-bronze.webp" width="628" height="1200" alt="Content creator with red curls holding a pocket camera">
+      <button class="phone" id="phone" aria-label="Show the next reel">
+        <span class="screen"></span>
+        <span class="bars"></span>
+        <span class="cap"><b></b><small></small></span>
+        <span class="like"><svg><use href="#heart"/></svg></span>
+      </button>
+      <img class="girl b" src="assets/img/creator-platinum.webp" width="545" height="1200" alt="Content creator in an ivory dress holding a pocket camera">
+    </div>
+  </div>
+</section>
+
+<div class="film" aria-hidden="true"><div class="run"></div></div>
+
+<section class="cele" id="celebrations">
+  <div class="wrap head">
+    <h2>Every kind of celebration</h2>
+    <p>Pick yours, then tap an event to ask us about it on WhatsApp.</p>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Celebrations"></div>
+  <div class="wrap arrows"><button id="prev" aria-label="Previous celebration">&larr;</button><button id="next" aria-label="Next celebration">&rarr;</button></div>
+</section>
+
+<section class="packs" id="packages">
+  <div class="wrap">
+    <div class="head"><h2>Four ways to be covered</h2><p>Every package is filmed on Osmo Pocket 4 and smartphone, posted to stories, and delivered with all raw clips.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <div class="opts">
+      <h2>Build your own coverage</h2>
+      <p>Start with a package, add extras, and send us the estimate.</p>
+      <fieldset class="pick" id="pick"><legend>Package</legend></fieldset>
+      <h3>Add-ons</h3>
+      <ul class="adds" id="adds"></ul>
+      <h3>Getting to you</h3>
+      <div class="travel">
+        <label><input type="radio" name="zone" id="zone-kv" value="kv" checked><span><b>Within Klang Valley</b>Free</span></label>
+        <label><input type="radio" name="zone" id="zone-out" value="out"><span><b>Outside Klang Valley</b>RM0.40/km, two-way trip</span></label>
+      </div>
+      <label class="km" id="kmrow" hidden>One-way distance to your venue, in km <input id="km" type="number" inputmode="numeric" min="0" max="2000" step="1" placeholder="0"></label>
+      <p class="fine">We do not charge for tolls and parking. Flights and accommodation are quoted separately.</p>
+    </div>
+    <aside class="slate">
+      <div class="clap" id="clap"><i></i><i></i></div>
+      <div class="board">
+        <h3>Your estimate</h3>
+        <ul id="lines"></ul>
+        <p class="total"><span>Total</span><output id="total"></output></p>
+        <label>Event date <input id="date" type="date"></label>
+        <label>Event and venue <input id="venue" type="text" maxlength="120" placeholder="Akad Nikah, Shah Alam"></label>
+        <a class="btn wa" id="send" href="https://wa.me/60122831604"><svg><use href="#wa"/></svg><span>Send on WhatsApp</span></a>
+        <p class="fine">Estimate only. We confirm the final price and your date on WhatsApp.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="steps" id="booking">
+  <div class="wrap">
+    <h2>From hello to highlight reel</h2>
+    <ol>
+      <li><h3>Say hello</h3><p>Message us your date, venue and package on WhatsApp.</p></li>
+      <li><h3>Lock the date</h3><p>A 50% deposit confirms your booking. First confirmed, first served.</p></li>
+      <li><h3>Settle up</h3><p>Pay the remaining 50% at least 7 days before the event.</p></li>
+      <li><h3>Enjoy your day</h3><p>We handle angles, transitions, music, storytelling and editing.</p></li>
+      <li><h3>Get your reels</h3><p>Same day or within 2 days by package, on Google Drive.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="terms" id="terms">
+  <img class="leaf" src="assets/img/leaf-r.webp" width="560" height="385" alt="" loading="lazy">
+  <div class="wrap"><h2>Terms &amp; conditions</h2><div id="tlist"></div></div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <img src="assets/img/duo.webp" width="1100" height="1100" alt="The two Reel That Moment creators pointing to the logo" loading="lazy">
+    <div><h2>Tell us your date</h2>
+    <p>Dates go to whoever confirms first. Send a message and we'll take it from there.</p>
+    <a class="btn wa big" data-wa="Hi Reel That Moment! I'd like to check if my event date is available." href="https://wa.me/60122831604"><svg><use href="#wa"/></svg><span>Chat on WhatsApp</span></a>
+    <p class="num">+60 12-283 1604</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p>Reel That Moment, wedding and event content creators. Available across Malaysia.</p>
+  <p><a href="#celebrations">Celebrations</a><a href="#packages">Packages</a><a href="#build">Build yours</a><a href="#terms">Terms</a></p>
+</div></footer>
+
+<a class="fab" data-wa="Hi Reel That Moment! I'd like to ask about your content packages." href="https://wa.me/60122831604" aria-label="Chat with us on WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
