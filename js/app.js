@@ -64,11 +64,11 @@ phone.onclick = () => {
 // Celebrations
 const reel = $('#reel'), tabs = $('#tabs');
 tabs.innerHTML = SCENES.map((s, i) => `<button data-i="${i}">${esc(s.title)}</button>`).join('');
-reel.innerHTML = SCENES.map(s => `<article class="slide" id="s-${s.id}"><div>
+reel.innerHTML = SCENES.map((s, r) => `<article class="slide" id="s-${s.id}"><div>
   <h3>${esc(s.title)}</h3>
   <div class="set"><div class="stage" style="${bg(s)}">${cast(s, true)}</div>
     <div class="pols">${s.photos.map(p => `<img src="assets/img/pol-${p}.webp" width="400" height="450" alt="" loading="lazy">`).join('') || '<img class="cam" src="assets/img/creator-gold.webp" width="556" height="1200" alt="" loading="lazy">'}</div></div>
-  <div class="evs">${s.events.map(e => `<a href="${wa(`Hi Reel That Moment! I'd like to ask about coverage for: ${e} (${s.title}).`)}">${ICON('heart')}${esc(e)}</a>`).join('')}</div>
+  <div class="evs">${s.events.map((e, c) => `<a style="--r:${r};--c:${c}" href="${wa(`Hi Reel That Moment! I'd like to ask about coverage for: ${e} (${s.title}).`)}"><span class="ic"><i></i></span><span>${esc(e)}</span>${ICON('wa')}</a>`).join('')}</div>
 </div></article>`).join('');
 const slides = $$('.slide');
 let at = 0;

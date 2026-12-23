@@ -25,6 +25,7 @@ const ADDONS = [
 
 const RM_PER_KM = 0.40; // outside Klang Valley, charged on the two-way distance
 
+// Event icons come from assets/img/icons.webp: one row per celebration, one column per event, in this order.
 // Celebrations. layers: [image, left%, top%, width%, movement, pixel width, pixel height]
 const SCENES = [
   { id: 'indian', title: "Indian weddings",
