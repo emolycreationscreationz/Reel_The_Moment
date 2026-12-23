@@ -17,18 +17,14 @@ const setMenu = on => { nav.classList.toggle('show', on); menu.setAttribute('ari
 menu.onclick = () => setMenu(!nav.classList.contains('show'));
 nav.onclick = () => setMenu(false);
 
-// On phones and tablets the WhatsApp button rides up so it never covers the footer
-const fab = $('.fab'), foot = $('footer');
-const lift = () => fab.style.translate = innerWidth <= 900 ? `0 ${-Math.max(0, innerHeight - foot.getBoundingClientRect().top)}px` : '';
-addEventListener('scroll', lift, { passive: true });
-addEventListener('resize', lift);
-lift();
+// On phones and tablets the floating WhatsApp button fades out while the big one in the last section is on screen
+new IntersectionObserver(([e]) => $('.fab').classList.toggle('away', e.isIntersecting)).observe($('.end .btn'));
 
 // Film strip and gold flecks
 const names = SCENES.flatMap(s => s.events).filter((e, i, a) => a.indexOf(e) === i).map(e => `<span>${esc(e)}</span>`).join('');
 const run = $('.run');
 run.innerHTML = names + names;
-const STRIP_SPEED = 80; // pixels per second; the film holes in style.css (perf, 28px per .35s) match this
+const STRIP_SPEED = 80; // pixels per second; the film holes in style.css (perf, 20px per .25s) match this
 const pace = () => run.style.animationDuration = run.scrollWidth / 2 / STRIP_SPEED + 's';
 pace();
 document.fonts.ready.then(pace);
