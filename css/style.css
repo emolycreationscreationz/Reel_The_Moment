@@ -173,6 +173,7 @@ input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
 .travel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .km{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:14px;font-weight:500}
 input[type=number],input[type=date],input[type=text]{min-height:46px;padding:8px 14px;border:1.5px solid var(--teal);border-radius:10px;background:#fff;color:var(--ink);font-size:16px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;text-align:left}input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
 .km input{width:120px}.opts .fine{margin-top:14px}
 .slate{position:sticky;top:110px;color:#fff}
 .clap{position:relative;height:58px;z-index:1}
@@ -183,6 +184,11 @@ input[type=number],input[type=date],input[type=text]{min-height:46px;padding:8px
 @keyframes clap{0%{transform:rotate(-7deg)}45%{transform:rotate(-15deg)}70%{transform:rotate(0)}100%{transform:rotate(-7deg)}}
 .board{background:var(--deep);border-radius:0 0 18px 18px;padding:24px}
 #lines{margin-top:12px;font-size:15px}#lines li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+#lines>li:first-child{font-weight:600;font-size:16px}
+#lines .inc{display:block;margin:4px 0 8px;padding:12px 14px;border-radius:12px;background:#ffffff14}
+.inc b{font-weight:600;font-size:14px;color:var(--gold-lt)}.inc ul{margin-top:4px}
+#lines .inc li{display:block;position:relative;padding:3px 0 3px 22px;font-size:14px;line-height:1.45}
+.inc li::before{content:"";position:absolute;left:4px;top:7px;width:5px;height:10px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:42deg}
 #lines span:last-child{white-space:nowrap}
 .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--gold);margin:10px 0 18px;padding-top:12px;font-weight:600}
 .total output{font-size:38px;font-weight:700;line-height:1.1;color:var(--gold-lt)}

@@ -115,6 +115,8 @@ $('#pick').insertAdjacentHTML('beforeend', PACKAGES.map(p =>
 $('#adds').innerHTML = ADDONS.map(a => `<li><span>${a.name}</span><b>${rm(a.price)}${a.unit || ''}</b>
   <span class="qty"><button data-a="${a.id}" data-d="-1" aria-label="Remove one: ${a.name}">&minus;</button><output id="q-${a.id}">0</output><button data-a="${a.id}" data-d="1" aria-label="Add one: ${a.name}">+</button></span></li>`).join('');
 let last;
+// The summary stays in view while scrolling; if it is taller than the screen, its lower end (total, Send) stays in view
+function fitSlate() { const s = $('.slate'); s.style.top = Math.min(110, innerHeight - s.offsetHeight - 16) + 'px'; }
 const draw = () => {
   const p = PACKAGES.find(x => x.id === chosen), out = $('#zone-out').checked;
   $('#pack-' + chosen).checked = true;
@@ -134,12 +136,18 @@ const draw = () => {
     [r[0], cost(r)].forEach(t => { const s = document.createElement('span'); s.textContent = t; li.append(s); });
     return li;
   }));
+  const pk = PACKAGES.find(p => p.id === chosen), inc = document.createElement('li');
+  inc.className = 'inc';
+  inc.innerHTML = `<b>Includes ${pk.reels} reels and ${pk.hours} hours of filming</b><ul>${pk.includes.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  $('#lines').firstElementChild.after(inc);
   $('#total').textContent = rm(total);
   if (last !== undefined && last !== total) { const c = $('#clap'); c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit'); }
   last = total;
+  fitSlate();
   const d = $('#date').value.split('-').reverse().join('/'), v = $('#venue').value.trim();
   $('#send').href = wa(['Hi Reel That Moment! Here is my estimate:', ...rows.map(r => `- ${r[0]}: ${cost(r)}`), `Total: ${rm(total)}`, d && `Date: ${d}`, v && `Event and venue: ${v}`].filter(Boolean).join('\n'));
 };
+addEventListener('resize', fitSlate);
 $('#build').addEventListener('input', e => { if (e.target.name === 'pack') chosen = e.target.value; draw(); });
 $('#adds').onclick = e => { const b = e.target.closest('button'); if (!b) return; qty[b.dataset.a] = Math.min(20, Math.max(0, qty[b.dataset.a] + +b.dataset.d)); draw(); };
 $('#cards').onclick = e => { const b = e.target.closest('[data-pick]'); if (!b) return; chosen = b.dataset.pick; draw(); $('#build').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
