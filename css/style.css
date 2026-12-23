@@ -1,4 +1,4 @@
-@font-face{font-family:"Dancing Script";font-weight:700;src:url(../assets/fonts/dancing-script-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Courgette";font-weight:400;src:url(../assets/fonts/courgette-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poppins;font-weight:400;src:url(../assets/fonts/poppins-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poppins;font-weight:500;src:url(../assets/fonts/poppins-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Poppins;font-weight:600;src:url(../assets/fonts/poppins-latin-600-normal.woff2) format("woff2");font-display:swap}
@@ -14,7 +14,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0}
-h1,h2{font:700 clamp(44px,5.600vw,72px)/1.05 "Dancing Script",cursive;-webkit-text-stroke:.018em currentColor;text-wrap:balance}
+h1,h2{font:400 clamp(35px,4.100vw,56px)/1.05 "Courgette",cursive;-webkit-text-stroke:.035em currentColor;text-wrap:balance}
 h3{font-size:18px;font-weight:600;line-height:1.3}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 a{color:inherit}
@@ -41,7 +41,7 @@ nav a:hover{background-size:100% 2px}
 .hero{position:relative;overflow:hidden;background:linear-gradient(#fff0 55%,#cdeff0),linear-gradient(#ffffffa8,#ffffffa8),url(../assets/img/water.webp) center/cover}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;height:clamp(560px,calc(100svh - 72px - 46px),780px)}
 .say{padding-top:70px;animation:rise .9s .5s var(--ease) both}
-h1{font-size:clamp(40px,5.200vw,74px);line-height:1.05;color:var(--deep)}
+h1{font-size:clamp(39px,4vw,60px);line-height:1.05;color:var(--deep)}
 .say p{text-wrap:pretty;margin-top:20px;max-width:46ch;font-size:17px;color:#134a52}
 .say .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 /* two mandala film reels with a ribbon of film running between them */
@@ -69,7 +69,7 @@ h1{font-size:clamp(40px,5.200vw,74px);line-height:1.05;color:var(--deep)}
 .story{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 12px 12px;background:radial-gradient(120% 60% at 50% 0,#0f8791,var(--deep) 75%);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
 .story.on{visibility:visible;opacity:1}
 .acct{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.3;color:#d5f1f1}.acct img{width:28px;height:28px;padding:3px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--gold)}.acct b{display:block;font-size:12.500px;color:#fff}
-.story h3{margin-top:7px;font:700 28px/1.1 "Dancing Script",cursive;-webkit-text-stroke:.018em currentColor;color:var(--gold-lt)}
+.story h3{margin-top:7px;font:400 28px/1.1 "Courgette",cursive;-webkit-text-stroke:.035em currentColor;color:var(--gold-lt)}
 .what{margin:2px 0 9px;font-size:12px;line-height:1.4;min-height:2.800em}
 .tapz{position:absolute;z-index:4;inset:0 auto 0 0;width:35%;padding:0;touch-action:pan-y;-webkit-tap-highlight-color:#0000;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.tapz.fwd{left:35%;width:65%}
 .tapz:focus-visible{outline:3px solid var(--gold);outline-offset:-6px;border-radius:26px}
@@ -124,7 +124,7 @@ h1{font-size:clamp(40px,5.200vw,74px);line-height:1.05;color:var(--deep)}
 .pols .cam{width:255px;height:330px;object-fit:cover;object-position:50% 0;margin-left:150px}
 .live .pols img{animation:drop .7s var(--ease) backwards}.live .pols img:nth-child(2){animation-delay:.15s}.live .pols img:nth-child(3){animation-delay:.3s}
 @keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(14deg)}}
-.slide h3{font:700 clamp(38px,4vw,54px)/1.05 "Dancing Script",cursive;-webkit-text-stroke:.018em currentColor;color:#fff;margin-top:36px}
+.slide h3{font:400 clamp(34px,3.400vw,46px)/1.05 "Courgette",cursive;-webkit-text-stroke:.035em currentColor;color:#fff;margin-top:36px}
 .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;margin-top:22px}
 .evs a{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 14px 7px 8px;border-radius:14px;background:linear-gradient(120deg,#0c5f69,#074a54);box-shadow:inset 0 0 0 1.5px #e2b64f8c;color:#fff;font-weight:500;font-size:15px;line-height:1.25;text-decoration:none;transition:transform .3s var(--ease),color .3s,box-shadow .3s}
 .evs a:last-child:nth-child(odd){grid-column:1/-1}
@@ -341,4 +341,4 @@ footer p:first-child{text-wrap:balance}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .flecks{display:none}.bars i.now::after{transform:none}
 }
-@media(max-width:380px){footer{font-size:14px}footer p:first-child{font-size:13px}footer p:last-child{gap:0 12px}.evs a{font-size:13px;gap:7px;padding-left:6px}.evs .ic{width:34px;height:34px}}
+@media(max-width:380px){h1{font-size:36px}footer{font-size:14px}footer p:first-child{font-size:13px}footer p:last-child{gap:0 12px}.evs a{font-size:13px;gap:7px;padding-left:6px}.evs .ic{width:34px;height:34px}}
