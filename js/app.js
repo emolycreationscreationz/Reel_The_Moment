@@ -17,6 +17,13 @@ const setMenu = on => { nav.classList.toggle('show', on); menu.setAttribute('ari
 menu.onclick = () => setMenu(!nav.classList.contains('show'));
 nav.onclick = () => setMenu(false);
 
+// On phones and tablets the WhatsApp button rides up so it never covers the footer
+const fab = $('.fab'), foot = $('footer');
+const lift = () => fab.style.translate = innerWidth <= 900 ? `0 ${-Math.max(0, innerHeight - foot.getBoundingClientRect().top)}px` : '';
+addEventListener('scroll', lift, { passive: true });
+addEventListener('resize', lift);
+lift();
+
 // Film strip and gold flecks
 const names = SCENES.flatMap(s => s.events).filter((e, i, a) => a.indexOf(e) === i).map(e => `<span>${esc(e)}</span>`).join('');
 const run = $('.run');
