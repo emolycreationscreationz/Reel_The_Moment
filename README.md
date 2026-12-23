@@ -19,4 +19,4 @@ Run locally:
 python3 -m http.server 8000
 ```
 
-Fonts: Dancing Script and Poppins, both under the SIL Open Font License, hosted in `assets/fonts`.
+Fonts: Molle and Poppins, both under the SIL Open Font License, hosted in `assets/fonts`.
