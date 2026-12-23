@@ -19,7 +19,12 @@ nav.onclick = () => setMenu(false);
 
 // Film strip and gold flecks
 const names = SCENES.flatMap(s => s.events).filter((e, i, a) => a.indexOf(e) === i).map(e => `<span>${esc(e)}</span>`).join('');
-$('.run').innerHTML = names + names;
+const run = $('.run');
+run.innerHTML = names + names;
+const STRIP_SPEED = 80; // pixels per second; the film holes in style.css (perf, 28px per .35s) match this
+const pace = () => run.style.animationDuration = run.scrollWidth / 2 / STRIP_SPEED + 's';
+pace();
+document.fonts.ready.then(pace);
 $('.flecks').innerHTML = Array.from({ length: 16 }, (_, i) =>
   `<i style="--l:${(i * 37 + 5) % 100}%;--t:${9 + i % 5 * 2}s;--d:-${i * 1.7}s"></i>`).join('');
 

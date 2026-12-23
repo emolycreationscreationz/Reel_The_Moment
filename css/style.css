@@ -78,10 +78,10 @@ h1{font-size:clamp(50px,6.400vw,88px);line-height:.98;color:var(--deep)}
 
 /* film strip */
 .film{height:74px;background:var(--night);overflow:hidden;position:relative;color:var(--gold-lt);display:flex;align-items:center}
-.film::before,.film::after{content:"";position:absolute;left:0;right:-40px;height:9px;background:repeating-linear-gradient(90deg,#fff 0 14px,#fff0 14px 28px);animation:perf 1.6s linear infinite}
+.film::before,.film::after{content:"";position:absolute;left:0;right:-40px;height:9px;background:repeating-linear-gradient(90deg,#fff 0 14px,#fff0 14px 28px);animation:perf .35s linear infinite;will-change:transform}
 .film::before{top:7px}.film::after{bottom:7px}
 @keyframes perf{to{transform:translateX(-28px)}}
-.run{display:flex;white-space:nowrap;font:400 27px/1 "Great Vibes",cursive;animation:run 60s linear infinite}
+.run{display:flex;flex:none;will-change:transform;white-space:nowrap;font:400 27px/1 "Great Vibes",cursive;animation:run 60s linear infinite}
 .run span{flex:none;padding-right:44px}
 @keyframes run{to{transform:translateX(-50%)}}
 
