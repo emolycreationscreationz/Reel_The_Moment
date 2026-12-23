@@ -26,7 +26,12 @@ $('.flecks').innerHTML = Array.from({ length: 16 }, (_, i) =>
 // Hero phone: plays one celebration after another
 const phone = $('#phone'), shots = ['malay', 'indian', 'chinese', 'baby', 'family'].map(id => SCENES.find(s => s.id === id));
 const line = { malay: 'Majlis Bersanding', indian: 'Wedding Ceremony', chinese: 'Tea Ceremony', baby: 'Naming Ceremony', family: 'Family Reunion' };
-phone.querySelector('.screen').innerHTML = shots.map(s => `<span class="shot live" style="${bg(s)}"><span class="cast">${cast({ layers: s.layers.filter(l => l[2] > 0) })}</span></span>`).join('');
+// Framing per reel: [width %, where the faces' middle falls across the picture %, bottom %], so faces sit mid-screen
+const frame = { malay: [124, 40.5, -10], indian: [107, 48, 8], chinese: [110, 54, 12], baby: [115, 44, 10], family: [106, 50, 14] };
+phone.querySelector('.screen').innerHTML = shots.map(s => {
+  const [w, mid, b] = frame[s.id], [img, , , , , pw, ph] = s.layers[0];
+  return `<span class="shot live" style="${bg(s)}"><img class="ly sway" src="assets/img/${img}.webp" width="${pw}" height="${ph}" style="width:${w}%;left:${50 - w * mid / 100}%;bottom:${b}%" alt=""></span>`;
+}).join('');
 phone.querySelector('.bars').innerHTML = shots.map(() => '<i></i>').join('');
 let shot = -1, timer;
 const play = () => {
