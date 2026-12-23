@@ -44,9 +44,18 @@ nav a:hover{background-size:100% 2px}
 h1{font-size:clamp(40px,5.200vw,74px);line-height:1.05;color:var(--deep)}
 .say p{text-wrap:pretty;margin-top:20px;max-width:46ch;font-size:17px;color:#134a52}
 .say .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.curtain{position:absolute;top:0;z-index:0;width:clamp(120px,17vw,290px);pointer-events:none;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
-.curtain.l{left:0;transform-origin:0 0;animation:open 1.7s var(--ease) both}
-.curtain.r{right:0;transform-origin:100% 0;animation:open 1.7s var(--ease) both}
+/* two mandala film reels with a ribbon of film running between them */
+.garland{position:absolute;inset:0;z-index:0;pointer-events:none;--d:clamp(170px,17vw,260px);--h:44px}
+.spool{position:absolute;top:calc(var(--d)*-.3);width:var(--d);height:var(--d);filter:drop-shadow(0 8px 12px #04414a59)}
+.spool.l{left:calc(var(--d)*-.24);animation:rolll 1.500s var(--ease) both}.spool.r{right:calc(var(--d)*-.24);animation:rollr 1.500s var(--ease) both}
+.spool svg{display:block;width:100%;height:100%;animation:turn 26s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes rolll{from{transform:translateX(-110%) rotate(-200deg)}}@keyframes rollr{from{transform:translateX(110%) rotate(200deg)}}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 7px #04414a4d)}.ribbon path{fill:none;stroke:var(--night);stroke-width:var(--h)}
+.ribbon,.cells{animation:fadein .9s .8s both}@keyframes fadein{from{opacity:0}}
+.cells i{position:absolute;left:0;top:0;height:var(--h);offset-rotate:auto;offset-anchor:50% 50%;animation:reelrun linear infinite;background:repeating-linear-gradient(90deg,#fff 0 6px,#fff0 6px 12px) 3px 3px/calc(100% - 3px) 4px no-repeat,repeating-linear-gradient(90deg,#fff 0 6px,#fff0 6px 12px) 3px calc(100% - 3px)/calc(100% - 3px) 4px no-repeat}
+.cells b{position:absolute;inset:10px 3px;border-radius:3px;overflow:hidden}.cells img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 36%;scale:1.450}
+@keyframes reelrun{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes open{from{transform:scale(3.4,2.6);z-index:4}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 .trio{position:relative;height:100%;align-self:end}
@@ -321,9 +330,9 @@ footer p:first-child{text-wrap:balance}
 @media(min-width:821px) and (max-width:1000px){.pols img{width:13.5vw}.pols .cam{width:120px;height:140px}}
 @media(max-width:820px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);height:auto;gap:0}
-  .say{padding-top:clamp(84px,20vw,130px);text-align:center}.say p{margin-inline:auto;font-size:16px}.say .acts{justify-content:center}
+  .say{padding-top:clamp(112px,27vw,160px);text-align:center}.say p{margin-inline:auto;font-size:16px}.say .acts{justify-content:center}
   .trio{height:clamp(400px,104vw,560px);width:min(100%,500px);margin:10px auto 0}
-  .curtain{width:clamp(110px,30vw,220px)}
+  .garland{--d:clamp(132px,37vw,220px);--h:36px}
   .slide>div{grid-template-columns:minmax(0,1fr);grid-template-rows:none;max-width:520px}
   .set{grid-row:auto;order:2;margin-top:18px}.slide h3{order:1;margin:0;text-align:center}.evs{order:3;margin-top:36px}
   .slide{padding-top:22px}

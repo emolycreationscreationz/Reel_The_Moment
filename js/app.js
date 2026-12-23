@@ -20,6 +20,22 @@ nav.onclick = () => setMenu(false);
 // On phones and tablets the floating WhatsApp button fades out while the big one in the last section is on screen
 new IntersectionObserver(([e]) => $('.fab').classList.toggle('away', e.isIntersecting)).observe($('.end .btn'));
 
+// Hero garland: small film frames travel along a curve from one reel to the other
+const garland = $('#garland'), CLIPS = ['haldi', 'bersanding', 'tea', 'first', 'mehendi', 'proposal', 'grad', 'berinai', 'cradle', 'dinner'];
+let hungAt = 0;
+function hang() {
+  const w = garland.clientWidth;
+  if (w === hungAt) return;
+  hungAt = w;
+  const d = garland.querySelector('.spool').offsetWidth, x = d * .26, y = d * .2, dip = w > 820 ? 105 : 80;
+  const curve = `M${x} ${y}Q${w / 2} ${dip * 2 - y - 14} ${w - x} ${y}`, line = garland.querySelector('path');
+  line.setAttribute('d', curve);
+  const len = line.getTotalLength(), n = Math.round(len / 56), secs = len / 22;
+  garland.querySelector('.cells').innerHTML = Array.from({ length: n }, (_, i) => `<i style="width:${(len / n).toFixed(2)}px;offset-path:path('${curve}');animation-duration:${secs}s;animation-delay:${-secs * i / n}s"><b><img src="assets/img/pol-${CLIPS[i % CLIPS.length]}.webp" alt=""></b></i>`).join('');
+}
+hang();
+addEventListener('resize', hang);
+
 // Film strip and gold flecks
 const names = SCENES.flatMap(s => s.events).filter((e, i, a) => a.indexOf(e) === i).map(e => `<span>${esc(e)}</span>`).join('');
 const run = $('.run');
