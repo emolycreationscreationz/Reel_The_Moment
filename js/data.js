@@ -3,13 +3,13 @@ const WHATSAPP = '60122831604'; // country code first, no + or spaces
 
 const PACKAGES = [
   { id: 'bronze', name: 'Bronze', tag: 'Starter event content package', price: 500, reels: 4, hours: 3,
-    includes: ["3 candid / random / deco reels", "1 event highlight reel", "1 collab post choice", "Osmo Pocket 4 & smartphone filming", "All reels uploaded on stories", "All reels & raw clips delivered same day"] },
+    includes: ["3 candid / random / deco reels", "1 event highlight reel", "1 collab post choice", "Osmo Pocket 4 & iPhone filming", "All reels uploaded on stories", "All reels & raw clips delivered same day"] },
   { id: 'silver', name: 'Silver', tag: 'Balanced celebration package', price: 900, reels: 6, hours: 4,
-    includes: ["4 candid / random / deco reels", "1 event highlight reel", "1 special moment reel", "2 collab post choices", "Osmo Pocket 4 & smartphone filming", "All reels uploaded on stories", "All reels & raw clips delivered same day"] },
+    includes: ["4 candid / random / deco reels", "1 event highlight reel", "1 special moment reel", "2 collab post choices", "Osmo Pocket 4 & iPhone filming", "All reels uploaded on stories", "All reels & raw clips delivered same day"] },
   { id: 'gold', name: 'Gold', tag: 'Premium celebration package', price: 1500, reels: 8, hours: 5,
-    includes: ["5 candid / random / deco reels", "1 event highlight reel", "1 special moment reel", "1 emotional reel", "3 collab post choices", "Osmo Pocket 4 & smartphone filming", "All reels uploaded on stories", "All reels & raw clips delivered within 2 days"] },
+    includes: ["5 candid / random / deco reels", "1 event highlight reel", "1 special moment reel", "1 emotional reel", "3 collab post choices", "Osmo Pocket 4 & iPhone filming", "All reels uploaded on stories", "All reels & raw clips delivered within 2 days"] },
   { id: 'platinum', name: 'Platinum', tag: 'Full event coverage package', price: 2000, reels: 10, hours: 6,
-    includes: ["6 candid / random / deco reels", "2 event highlight reels", "1 special moment reel", "1 emotional reel", "4 collab post choices", "Osmo Pocket 4 & smartphone filming", "All reels uploaded on stories", "All reels & raw clips delivered within 2 days"] },
+    includes: ["6 candid / random / deco reels", "2 event highlight reels", "1 special moment reel", "1 emotional reel", "4 collab post choices", "Osmo Pocket 4 & iPhone filming", "All reels uploaded on stories", "All reels & raw clips delivered within 2 days"] },
 ];
 
 const ADDONS = [
